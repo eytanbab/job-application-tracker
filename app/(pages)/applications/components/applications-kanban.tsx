@@ -8,7 +8,6 @@ import {
   useState,
   useTransition,
 } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import {
@@ -60,48 +59,28 @@ interface ApplicationsKanbanProps {
 const BASE_KANBAN_COLUMNS: {
   id: StatusKind;
   label: string;
-  headerBg: string;
+  /** Status colour, shown as a dot beside the column name. */
+  dot: string;
 }[] = [
-  {
-    id: "saved",
-    label: "Saved",
-    headerBg: "bg-background text-muted-foreground border-dashed border-border",
-  },
-  {
-    id: "applied",
-    label: "Applied",
-    headerBg: "bg-primary/10 text-primary border-primary/25",
-  },
-  {
-    id: "review",
-    label: "In Review",
-    headerBg:
-      "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25",
-  },
+  { id: "saved", label: "Saved", dot: "bg-[hsl(var(--status-saved))]" },
+  { id: "applied", label: "Applied", dot: "bg-[hsl(var(--status-applied))]" },
+  { id: "review", label: "In Review", dot: "bg-[hsl(var(--status-review))]" },
   {
     id: "interview",
     label: "Interviewing",
-    headerBg:
-      "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/25",
+    dot: "bg-[hsl(var(--status-interview))]",
   },
   {
     id: "accepted",
     label: "Offer / Accepted",
-    headerBg:
-      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
+    dot: "bg-[hsl(var(--status-accepted))]",
   },
   {
     id: "rejected",
     label: "Rejected",
-    headerBg:
-      "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/25",
+    dot: "bg-[hsl(var(--status-rejected))]",
   },
-  {
-    id: "ghosted",
-    label: "Ghosted",
-    headerBg:
-      "bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30",
-  },
+  { id: "ghosted", label: "Ghosted", dot: "bg-[hsl(var(--status-ghosted))]" },
 ];
 
 // A stable default, so the board's memo does not recompute every render
@@ -258,8 +237,7 @@ export function ApplicationsKanban({
           {
             id: "other" as StatusKind,
             label: "Other / Custom",
-            headerBg:
-              "bg-secondary text-secondary-foreground border-border/60",
+            dot: "bg-[hsl(var(--status-other))]",
           },
         ]
       : BASE_KANBAN_COLUMNS;
@@ -335,7 +313,7 @@ export function ApplicationsKanban({
   };
 
   const renderColumnContent = (
-    col: { id: StatusKind; label: string; headerBg: string },
+    col: { id: StatusKind; label: string; dot: string },
     colIdx: number,
   ) => {
     const items: KanbanItem[] = groupedData[col.id] || [];
@@ -363,23 +341,19 @@ export function ApplicationsKanban({
           }
         }}
         className={cn(
-          "w-full md:w-[280px] md:shrink-0 flex flex-col rounded-xl border p-3.5 shadow-2xs transition-all duration-200",
+          "w-full md:w-[280px] md:shrink-0 flex flex-col rounded-lg border p-2.5 transition-colors",
           isDropTarget
-            ? "border-2 border-primary bg-primary/10 ring-2 ring-primary/20 scale-[1.01]"
-            : "bg-card/40 border-border/40",
+            ? "border-primary bg-primary/5"
+            : "bg-muted/40 border-transparent",
         )}
       >
         {/* Column Header */}
-        <div
-          className={`flex items-center justify-between px-3 py-2 rounded-md border font-semibold text-xs mb-3 ${col.headerBg}`}
-        >
-          <h2 className="truncate">{col.label}</h2>
-          <Badge
-            variant="secondary"
-            className="h-5 rounded-md px-2 text-[11px] shrink-0 font-bold"
-          >
+        <div className="flex items-center gap-2 px-1 pb-3 text-xs">
+          <span aria-hidden className={cn("h-2 w-2 shrink-0 rounded-full", col.dot)} />
+          <h2 className="truncate font-semibold text-foreground">{col.label}</h2>
+          <span className="ml-auto tabular-nums text-muted-foreground">
             {columnTotal(col.id)}
-          </Badge>
+          </span>
         </div>
 
         {/* Cards List */}
@@ -447,7 +421,7 @@ export function ApplicationsKanban({
       <div
         role="tablist"
         aria-label="Kanban pipeline stages"
-        className="md:hidden flex items-center gap-1.5 overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="md:hidden flex items-center gap-1 overflow-x-auto border-b border-border mb-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         {kanbanColumns.map((col) => {
           const count = columnTotal(col.id);
@@ -462,23 +436,14 @@ export function ApplicationsKanban({
               type="button"
               onClick={() => setActiveMobileCol(col.id)}
               className={cn(
-                "flex items-center gap-1.5 min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border cursor-pointer shrink-0 select-none",
+                "-mb-px flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer shrink-0 select-none",
                 isActive
-                  ? "bg-primary text-primary-foreground border-primary shadow-2xs"
-                  : "bg-card text-muted-foreground border-border/40 hover:text-foreground",
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >
               <span>{col.label}</span>
-              <span
-                className={cn(
-                  "px-1.5 py-0.2 rounded-full text-[10px] font-bold tabular-nums",
-                  isActive
-                    ? "bg-primary-foreground/20 text-primary-foreground"
-                    : "bg-muted text-muted-foreground",
-                )}
-              >
-                {count}
-              </span>
+              <span className="tabular-nums text-muted-foreground">{count}</span>
             </button>
           );
         })}
