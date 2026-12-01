@@ -67,7 +67,7 @@ test.describe("Analytics page", () => {
     for (const exit of ["Rejected", "Ghosted", "Still open"]) {
       await expect(section.getByText(exit, { exact: true })).toBeVisible();
     }
-    await expect(section.getByRole("heading", { name: "Needs action" })).toBeVisible();
+    await expect(section.getByRole("heading", { name: "Needs action" })).toHaveCount(0);
     await expect(section.getByRole("heading", { name: "Time between steps" })).toBeVisible();
   });
 
