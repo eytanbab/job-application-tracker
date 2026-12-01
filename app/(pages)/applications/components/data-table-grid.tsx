@@ -119,7 +119,7 @@ export function DataTableGrid<
       )}
     >
       {/* Desktop Table View */}
-      <div className="hidden lg:block rounded-xl border border-border/40 bg-card overflow-hidden shadow-2xs">
+      <div className="hidden lg:block rounded-lg border border-border bg-card overflow-hidden">
         {/* Capped to the viewport so long pages scroll inside the table
             and the header row stays visible (sticky within this box). */}
         <Table
@@ -249,7 +249,7 @@ export function DataTableGrid<
       <div className="lg:hidden space-y-3">
         {table.getRowModel().rows?.length ? (
           <>
-            <div className="flex items-center justify-between px-3 py-2 bg-muted/40 border border-border/50 rounded-xl text-xs">
+            <div className="flex items-center justify-between px-1 text-xs">
               <label className="flex items-center gap-2 cursor-pointer select-none font-medium text-foreground">
                 <Checkbox
                   checked={
@@ -284,7 +284,7 @@ export function DataTableGrid<
             ))}
           </>
         ) : (
-          <div className="text-center p-6 sm:p-8 border border-border/40 rounded-xl bg-card text-muted-foreground text-xs sm:text-sm space-y-3 shadow-2xs">
+          <div className="text-center p-6 sm:p-8 border border-border rounded-lg bg-card text-muted-foreground text-xs sm:text-sm space-y-3">
             <Filter className="h-7 w-7 mx-auto text-muted-foreground/50" />
             <div className="space-y-1">
               <p className="font-semibold text-foreground text-sm">
