@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { format as dateFnsFormat } from "date-fns";
+import {
+  COMPANY_WEBSITE_PLATFORM,
+  detectKnownPlatformFromUrl,
+  knownPlatformLabels,
+} from "./platforms";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -243,25 +248,14 @@ export function extractDomainFromUrl(url: string): string | null {
 }
 
 /**
- * Infers a clean platform name from a URL or domain.
+ * Infers a clean platform name from a URL or domain: a recognized job board
+ * or ATS by name, otherwise the site's name taken from its domain.
  */
 export function detectPlatformFromUrl(url: string): string {
+  const known = detectKnownPlatformFromUrl(url);
+  if (known) return known;
   const domain = extractDomainFromUrl(url)?.toLowerCase() || "";
-  if (domain.includes("linkedin")) return "LinkedIn";
-  if (domain.includes("indeed")) return "Indeed";
-  if (domain.includes("greenhouse")) return "Greenhouse";
-  if (domain.includes("lever")) return "Lever";
-  if (domain.includes("ashby")) return "Ashby";
-  if (domain.includes("comeet")) return "Comeet";
-  if (domain.includes("smartrecruiters")) return "SmartRecruiters";
-  if (domain.includes("workable")) return "Workable";
-  if (domain.includes("workday")) return "Workday";
-  if (domain.includes("glassdoor")) return "Glassdoor";
-  if (domain.includes("wellfound") || domain.includes("angellist")) return "Wellfound";
-  if (domain.includes("ziprecruiter")) return "ZipRecruiter";
-  if (domain.includes("dice")) return "Dice";
-  if (domain.includes("monster")) return "Monster";
-  return domain ? domain.split(".")[0].charAt(0).toUpperCase() + domain.split(".")[0].slice(1) : "Company Website";
+  return domain ? domain.split(".")[0].charAt(0).toUpperCase() + domain.split(".")[0].slice(1) : COMPANY_WEBSITE_PLATFORM;
 }
 
 /**
@@ -315,7 +309,7 @@ export const platformOptions = [
 export function formatPlatformLabel(platform: string | null | undefined): string {
   const trimmed = (platform ?? "").trim();
   if (!trimmed) return "";
-  const known = platformOptions.find(
+  const known = [...platformOptions, ...knownPlatformLabels].find(
     (opt) => opt.toLowerCase() === trimmed.toLowerCase(),
   );
   if (known) return known;

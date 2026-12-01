@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: var(--font-heading), "Plus Jakarta Sans", sans-serif;
-  --font-sans: var(--font-sans), "Inter", sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-hebrew), sans-serif;
+  --font-sans: var(--font-inter), var(--font-hebrew), sans-serif;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -35,12 +35,7 @@
 }
 
 body {
-  font-family:
-    var(--font-sans),
-    "Inter",
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: var(--font-sans);
 }
 
 h1,
@@ -49,7 +44,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-heading);
 }
 
 @layer base {

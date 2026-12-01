@@ -7,6 +7,7 @@ import {
   getGeminiErrorUserMessage,
 } from "@/lib/gemini";
 import { tryDeterministicExtraction } from "@/lib/parsers";
+import { COMPANY_WEBSITE_PLATFORM, detectKnownPlatform } from "@/lib/platforms";
 import { validateSafeUrl } from "@/lib/security/url-validator";
 import { requireSignedInUser } from "@/app/actions/_utils/require-signed-in-user";
 import { consumeAiQuota, peekAiQuota, type AiQuotaResult } from "@/lib/ai-usage";
@@ -137,7 +138,7 @@ Return JSON with exact details:
 - role_name: Exact job title
 - company_name: Exact company name
 - link: "${url}"
-- platform: Inferred platform (e.g. LinkedIn, Greenhouse, Lever, Indeed, Company Site)
+- platform: The job board or applicant tracking system hosting this listing, by name (e.g. LinkedIn, Drushim, AllJobs, Greenhouse). Use "${COMPANY_WEBSITE_PLATFORM}" only when the listing is on the company's own careers site.
 - status: "Applied"
 - location: Job location (e.g. "San Francisco, CA" or "Remote")
 - salary: Pay range exactly as the posting states it (e.g. "$120,000 - $150,000"). Leave empty if the posting gives no pay.
@@ -221,7 +222,17 @@ ${webpage}`;
       });
     }
 
-    return NextResponse.json(JSON.parse(res));
+    const extracted = JSON.parse(res);
+    if (extracted?.application) {
+      // The link's host is authoritative for recognized boards; the model
+      // only guesses for hosts we don't recognize.
+      extracted.application.platform =
+        detectKnownPlatform(validation.url!.hostname) ||
+        extracted.application.platform?.trim() ||
+        COMPANY_WEBSITE_PLATFORM;
+    }
+
+    return NextResponse.json(extracted);
   } catch (error) {
     console.error("[API] Error in extraction API:", error);
     const busyMessage = getGeminiErrorUserMessage(error);

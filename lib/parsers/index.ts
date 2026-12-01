@@ -9,34 +9,14 @@ import { parseLinkedIn } from "./linkedin";
 import { parseIndeed } from "./indeed";
 import { parseComeet } from "./comeet";
 import { parseJsonLdJob } from "./jsonld";
+import { COMPANY_WEBSITE_PLATFORM, detectKnownPlatform } from "@/lib/platforms";
 import { fetchWithTimeout, formatCompanyName, htmlToPlainText } from "./utils";
 
 export * from "./types";
 export * from "./utils";
 
 function detectPlatform(hostname: string): string {
-  const host = hostname.toLowerCase();
-
-  if (host.includes("greenhouse.io")) return "Greenhouse";
-  if (host.includes("lever.co")) return "Lever";
-  if (host.includes("ashbyhq.com")) return "Ashby";
-  if (host.includes("comeet.com") || host.includes("comeet.co")) return "Comeet";
-  if (host.includes("smartrecruiters.com")) return "SmartRecruiters";
-  if (host.includes("myworkdayjobs.com") || host.includes("myworkdaysite.com")) return "Workday";
-  if (host.includes("workable.com")) return "Workable";
-  if (host.includes("linkedin.com")) return "LinkedIn";
-  if (host.includes("indeed.com")) return "Indeed";
-  if (host.includes("ziprecruiter.com")) return "ZipRecruiter";
-  if (host.includes("glassdoor.com")) return "Glassdoor";
-  if (host.includes("wellfound.com") || host.includes("angel.co")) return "Wellfound";
-  if (host.includes("bamboohr.com")) return "BambooHR";
-  if (host.includes("breezy.hr")) return "Breezy HR";
-  if (host.includes("rippling.com") || host.includes("rippling-ats.com")) return "Rippling";
-  if (host.includes("jobvite.com")) return "Jobvite";
-  if (host.includes("recruitee.com")) return "Recruitee";
-  if (host.includes("applytojob.com")) return "JazzHR";
-
-  return "Company Website";
+  return detectKnownPlatform(hostname) ?? COMPANY_WEBSITE_PLATFORM;
 }
 
 /**

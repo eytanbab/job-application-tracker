@@ -17,7 +17,6 @@ import {
 } from "../components/filtered-empty-state";
 import { InsightsCard } from "../components/insights-card";
 import { KpiRow } from "../components/kpi-row";
-import { NeedsAction } from "../components/needs-action";
 import { PipelineFunnel } from "../components/pipeline-funnel";
 import { PlatformsTable } from "../components/platforms-table";
 import { ResumeOutcomesCard } from "../components/resume-outcomes-card";
@@ -63,15 +62,10 @@ async function AnalyticsDashboardContent({ params }: { params: RangeParams }) {
       <AnalyticsSection
         id="where-is-it-stuck"
         title="Where is it stuck"
-        description="How far applications get, where the rest went, and what to follow up on."
+        description="How far applications get, where the rest went, and how long each step takes."
       >
         <PipelineFunnel overview={overview} />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2">
-            <NeedsAction overview={overview} />
-          </div>
-          <TimeInStage overview={overview} />
-        </div>
+        <TimeInStage overview={overview} />
       </AnalyticsSection>
 
       <AnalyticsSection

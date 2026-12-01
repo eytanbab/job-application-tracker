@@ -119,6 +119,8 @@ describe("formatPlatformLabel", () => {
     ["greenhouse", "Greenhouse"],
     ["wellfound", "Wellfound"],
     ["SmartRecruiters", "SmartRecruiters"],
+    ["alljobs", "AllJobs"],
+    ["drushim", "Drushim"],
     ["", ""],
     [null, ""],
     [undefined, ""],
