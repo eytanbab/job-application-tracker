@@ -228,11 +228,11 @@ export function DataTable<TData extends ApplicationRow, TValue>({
           type="button"
           onClick={() => setIsCreateOpen(true)}
           className={cn(
-            "fixed right-5 z-40 lg:hidden h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer ring-4 ring-background/50 bottom-[calc(1.5rem+env(safe-area-inset-bottom))]",
+            "fixed right-5 z-40 lg:hidden h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-md flex items-center justify-center transition-colors hover:bg-primary/90 cursor-pointer bottom-[calc(1.5rem+env(safe-area-inset-bottom))]",
             selectedCount > 0 && "hidden",
           )}
-          aria-label="Add Application"
-          title="Add Application"
+          aria-label="Add application"
+          title="Add application"
         >
           <Plus className="h-6 w-6" />
         </button>
@@ -249,12 +249,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
             }
           }}
         >
-          <DialogContent className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md md:max-w-lg p-0 overflow-hidden flex flex-col max-h-[85dvh] sm:max-h-[90vh] rounded-2xl border border-border/40 bg-card shadow-2xl">
-            <DialogHeader className="text-left px-4 sm:px-6 pt-5 pb-3 border-b border-border/30 shrink-0">
-              <DialogTitle className="text-xl font-bold">
-                New Job Application
+          <DialogContent className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md md:max-w-lg p-0 overflow-hidden flex flex-col max-h-[85dvh] sm:max-h-[90vh] rounded-lg border border-border bg-card shadow-lg">
+            <DialogHeader className="text-left px-4 sm:px-6 pt-5 pb-3 border-b border-border shrink-0">
+              <DialogTitle className="text-lg font-semibold tracking-normal">
+                New job application
               </DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground mt-0.5">
+              <DialogDescription className="text-sm text-muted-foreground">
                 Paste a job link to autofill, or enter details manually.
               </DialogDescription>
             </DialogHeader>
@@ -281,7 +281,7 @@ export function DataTable<TData extends ApplicationRow, TValue>({
                       });
                     } catch (err) {
                       toast({
-                        description: "Failed to create application",
+                        description: "Couldn't add the application.",
                         variant: "destructive",
                       });
                       throw err;
@@ -326,11 +326,11 @@ export function DataTable<TData extends ApplicationRow, TValue>({
             onSubmit={async (values) => {
               try {
                 await updateApplication(values);
-                toast({ description: "Application updated successfully!" });
+                toast({ description: "Application updated." });
                 setEditingApp(null);
               } catch (err) {
                 toast({
-                  description: "Failed to update application",
+                  description: "Couldn't update the application.",
                   variant: "destructive",
                 });
                 throw err;

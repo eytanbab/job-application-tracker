@@ -31,7 +31,7 @@ export function NewApplicationButton({
   onClick,
   className,
   fullWidth = false,
-  label = "New Application",
+  label = "New application",
   variant = "default",
 }: NewApplicationButtonProps) {
   const router = useRouter();
@@ -51,7 +51,7 @@ export function NewApplicationButton({
       variant={variant}
       onClick={handleClick}
       className={cn(
-        "gap-2 shadow-xs cursor-pointer font-medium text-xs h-9",
+        "gap-2 cursor-pointer font-medium text-xs h-9",
         fullWidth ? "w-full justify-start" : "",
         className,
       )}

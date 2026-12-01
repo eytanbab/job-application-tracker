@@ -28,8 +28,7 @@ export function StatusFilterPills({
   onStatusFilterChange,
 }: StatusFilterPillsProps) {
   return (
-    <div className="relative w-full">
-      <div className="w-full flex items-center gap-1.5 overflow-x-auto pb-1 pr-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div className="w-full flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {PILL_OPTIONS.map((pill) => {
         const isActive =
           pill.id === "all"
@@ -52,28 +51,17 @@ export function StatusFilterPills({
               }
             }}
             className={cn(
-              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer select-none shrink-0 border",
+              "-mb-px inline-flex items-center gap-1.5 px-2.5 py-2 border-b-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer select-none shrink-0",
               isActive
-                ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                : "bg-card text-muted-foreground border-border/50 hover:border-primary/40 hover:text-foreground hover:bg-accent/50",
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             <span>{pill.label}</span>
-            <span
-              className={cn(
-                "inline-flex items-center justify-center px-1.5 py-0.5 rounded-full text-xs font-semibold tabular-nums leading-none",
-                isActive
-                  ? "bg-primary-foreground text-primary"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {count}
-            </span>
+            <span className="tabular-nums text-muted-foreground">{count}</span>
           </button>
         );
       })}
-      </div>
-      <div className="absolute right-0 top-0 bottom-1 w-10 bg-gradient-to-l from-background to-transparent pointer-events-none xl:hidden" />
     </div>
   );
 }

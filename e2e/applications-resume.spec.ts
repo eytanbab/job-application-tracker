@@ -32,7 +32,7 @@ test.describe("Resume Attachment, Deduplication & Safety Guard E2E Suite", () =>
     }
 
     // Toggle inline resume upload
-    const uploadNewPdfBtn = page.locator("button:has-text('Upload New PDF')");
+    const uploadNewPdfBtn = page.locator("button:has-text('Upload a PDF')");
     await expect(uploadNewPdfBtn).toBeVisible();
     await uploadNewPdfBtn.click();
 
@@ -88,7 +88,7 @@ test.describe("Resume Attachment, Deduplication & Safety Guard E2E Suite", () =>
       await moreDetailsBtn2.click();
     }
 
-    const uploadNewPdfBtn2 = page.locator("button:has-text('Upload New PDF')");
+    const uploadNewPdfBtn2 = page.locator("button:has-text('Upload a PDF')");
     await expect(uploadNewPdfBtn2).toBeVisible();
     await uploadNewPdfBtn2.click();
 

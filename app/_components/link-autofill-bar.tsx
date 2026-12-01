@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import {
   Link2,
   ClipboardPaste,
-  ArrowRight,
   Loader2,
   AlertCircle,
   LogIn,
@@ -80,8 +79,7 @@ export function LinkAutofillBar({
           result.domain,
         );
         toast({
-          title: "Job details extracted",
-          description: `Autofilled from ${result.domain}. Review and save your application.`,
+          description: `Filled in from ${result.domain}. Check the details and save.`,
         });
       } else if (result.reason === "sign-in") {
         setAuthRejected(true);
@@ -98,9 +96,8 @@ export function LinkAutofillBar({
         onExtractionFailed(result.url);
       } else if (result.reason === "failed") {
         toast({
-          title: "Could not auto-extract details",
-          description:
-            "Preserved your link in the form so you can enter details manually.",
+          title: "Couldn't read the posting",
+          description: "Your link is kept. Enter the other details yourself.",
           variant: "default",
         });
         onExtractionFailed(result.url);
@@ -120,23 +117,17 @@ export function LinkAutofillBar({
       if (trimmed.length > 0) {
         setUrl(trimmed);
         if (extractError) setExtractError(null);
-        toast({
-          title: "URL pasted from clipboard",
-          description: needsSignIn
-            ? "Sign in to autofill, or enter the details manually."
-            : "Click Autofill or press Enter to extract details.",
-        });
       } else {
         toast({
           title: "Clipboard is empty",
-          description: "No text found on clipboard to paste.",
+          description: "There's no text on the clipboard to paste.",
           variant: "destructive",
         });
       }
     } catch {
       toast({
-        title: "Clipboard permission denied",
-        description: "Please paste the URL directly into the input field.",
+        title: "Can't read the clipboard",
+        description: "Paste the link into the field instead.",
         variant: "destructive",
       });
     }
@@ -147,12 +138,12 @@ export function LinkAutofillBar({
       <div className="space-y-1">
         <label
           htmlFor="job-posting-url"
-          className="text-xs font-semibold text-foreground tracking-tight"
+          className="text-sm font-medium text-foreground"
         >
-          Job Posting Link
+          Job posting link
         </label>
-        <p className="text-[11px] text-muted-foreground leading-snug">
-          Paste a link from LinkedIn, Indeed, Greenhouse, Lever, or any job board.
+        <p className="text-xs text-muted-foreground">
+          LinkedIn, Indeed, Greenhouse, Lever or any other job board.
         </p>
       </div>
 
@@ -180,7 +171,7 @@ export function LinkAutofillBar({
               }
             }}
             placeholder="Paste a job posting URL"
-            className="pl-9 pr-20 h-10 bg-background shadow-2xs focus-visible:ring-primary/40 rounded-xl"
+            className="pl-9 pr-20 h-10"
             disabled={isExtracting || isPending}
           />
           <Button
@@ -189,7 +180,7 @@ export function LinkAutofillBar({
             size="sm"
             onClick={handlePasteClipboard}
             disabled={isExtracting || isPending}
-            className="absolute right-1.5 h-7 px-2 text-[11px] font-medium text-muted-foreground hover:text-foreground gap-1 cursor-pointer rounded-lg"
+            className="absolute right-1.5 h-7 px-2 text-xs font-medium text-muted-foreground hover:text-foreground gap-1 cursor-pointer"
             title="Paste from clipboard"
           >
             <ClipboardPaste className="h-3.5 w-3.5" />
@@ -198,16 +189,10 @@ export function LinkAutofillBar({
         </div>
 
         {detectedDomain && detectedPlatform && (
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground pl-0.5 animate-in fade-in duration-150">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
-            <span>
-              Platform detected:{" "}
-              <strong className="text-foreground font-medium">
-                {detectedPlatform}
-              </strong>{" "}
-              ({detectedDomain})
-            </span>
-          </div>
+          <p className="text-xs text-muted-foreground">
+            Platform: <span className="text-foreground">{detectedPlatform}</span>{" "}
+            ({detectedDomain})
+          </p>
         )}
 
         {extractError && (
@@ -221,22 +206,20 @@ export function LinkAutofillBar({
       {needsSignIn && (
         <div
           data-testid="autofill-sign-in-prompt"
-          className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-muted/40 px-3 py-2.5"
+          className="rounded-md border border-border bg-muted/40 px-3 py-2.5"
         >
-          <LogIn className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" />
-          <p className="text-[11px] leading-snug text-muted-foreground">
-            <strong className="font-semibold text-foreground">
-              Autofill is available when you&apos;re signed in.
-            </strong>{" "}
-            It reads the posting with AI so you don&apos;t have to copy each
-            field. You can still track this application as a guest: enter the
-            details manually and your link comes with you.
+          <p className="text-xs leading-snug text-muted-foreground">
+            <span className="font-medium text-foreground">
+              Sign in to use autofill.
+            </span>{" "}
+            As a guest you can enter the details yourself. The link you pasted
+            is kept.
           </p>
         </div>
       )}
 
       {isExtracting && isSlow && (
-        <p role="status" className="text-[11px] text-muted-foreground">
+        <p role="status" className="text-xs text-muted-foreground">
           Still working. This can take up to 30 seconds, or you can enter the
           details manually.
         </p>
@@ -244,7 +227,7 @@ export function LinkAutofillBar({
 
       {/* Phones: Autofill, Cancel, then manual entry, each full width.
           Wider screens: manual entry left, actions right. */}
-      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t border-border/30">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t border-border">
         <Button
           type="button"
           variant="ghost"
@@ -253,10 +236,9 @@ export function LinkAutofillBar({
             abortRef.current?.abort();
             onEnterManually(url.trim() ? url.trim() : undefined);
           }}
-          className="h-10 sm:h-9 w-full sm:w-auto sm:px-1 text-xs text-muted-foreground hover:text-foreground hover:bg-transparent font-medium cursor-pointer gap-1 group"
+          className="h-10 sm:h-9 w-full sm:w-auto sm:px-2 text-xs text-muted-foreground hover:text-foreground font-medium cursor-pointer"
         >
-          <span>Enter details manually</span>
-          <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+          Enter details manually
         </Button>
 
         <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-2">
@@ -268,7 +250,7 @@ export function LinkAutofillBar({
               onCancel();
             }}
             disabled={isPending}
-            className="h-10 sm:h-9 w-full sm:w-auto px-3.5 text-xs rounded-xl cursor-pointer"
+            className="h-10 sm:h-9 w-full sm:w-auto px-3.5 text-xs cursor-pointer"
           >
             Cancel
           </Button>
@@ -281,7 +263,7 @@ export function LinkAutofillBar({
                   setAuthRejected(false);
                   setExtractError(null);
                 }}
-                className="h-10 sm:h-9 w-full sm:w-auto px-4 text-xs font-semibold rounded-xl cursor-pointer gap-1.5 shadow-xs"
+                className="h-10 sm:h-9 w-full sm:w-auto px-4 text-xs font-medium cursor-pointer gap-1.5"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Sign in to autofill</span>
@@ -293,18 +275,15 @@ export function LinkAutofillBar({
               onClick={handleExtract}
               disabled={!url.trim() || isExtracting || isPending}
               data-testid="autofill-button"
-              className="h-10 sm:h-9 w-full sm:w-auto px-4 text-xs font-semibold rounded-xl cursor-pointer gap-1.5 shadow-xs"
+              className="h-10 sm:h-9 w-full sm:w-auto px-4 text-xs font-medium cursor-pointer gap-1.5"
             >
               {isExtracting ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>Extracting...</span>
+                  <span>Reading the posting...</span>
                 </>
               ) : (
-                <>
-                  <span>Autofill</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </>
+                "Autofill"
               )}
             </Button>
           )}

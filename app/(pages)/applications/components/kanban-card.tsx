@@ -1,13 +1,9 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Building2,
-  Calendar,
   ExternalLink,
-  MapPin,
   MoreVertical,
   Pencil,
   Trash2,
@@ -102,7 +98,7 @@ export function KanbanCard({
         onDragStart={(e) => {
           e.dataTransfer.setData("application/json", JSON.stringify(item));
         }}
-        className="group relative cursor-grab active:cursor-grabbing border bg-card hover:border-primary/50 transition-[border-color,box-shadow] hover:shadow-md rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary min-w-0 w-full"
+        className="group relative cursor-grab active:cursor-grabbing border bg-card hover:border-foreground/25 transition-colors shadow-none rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary min-w-0 w-full"
         onClick={() => onSelectApplication(item)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -111,19 +107,20 @@ export function KanbanCard({
           }
         }}
       >
-        <CardHeader className="p-3 pb-1.5 flex flex-row items-start justify-between space-y-0 gap-2 min-w-0">
-          <div className="min-w-0 flex-1 space-y-1">
-            <CardTitle className="text-sm font-bold tracking-tight text-foreground line-clamp-2 break-words leading-tight group-hover:text-primary transition-colors">
+        <CardHeader className="p-3 pb-1.5 space-y-0 min-w-0">
+          {/* Actions overlay the title's end, so the title gets the width
+              the hidden move buttons would otherwise reserve */}
+          <div className="min-w-0 space-y-1 pr-[5.5rem] lg:pr-7">
+            <CardTitle className="text-sm font-semibold text-foreground line-clamp-2 break-words leading-snug">
               {item.role_name}
             </CardTitle>
-            <p className="text-xs font-medium text-muted-foreground flex items-center gap-1 truncate">
-              <Building2 className="h-3 w-3 shrink-0" />
-              <span className="truncate">{item.company_name}</span>
+            <p className="text-xs text-muted-foreground truncate">
+              {item.company_name}
             </p>
           </div>
 
           <div
-            className="flex items-center gap-0.5 shrink-0"
+            className="absolute top-2 right-2 flex items-center gap-0.5 rounded-md bg-card"
             onClick={(e) => e.stopPropagation()}
           >
             {prevCol && (
@@ -194,58 +191,37 @@ export function KanbanCard({
           </div>
         </CardHeader>
 
-      <CardContent className="p-3 pt-1 space-y-2 text-xs">
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-          {isCustomStage && (
-            <Badge
-              variant="outline"
-              className="text-[10px] font-normal truncate max-w-full block rounded-sm"
-            >
-              {displayLabel}
-            </Badge>
-          )}
-          {item.platform && (
-            <Badge
-              variant="secondary"
-              className="text-[10px] font-medium px-1.5 py-0 rounded-sm bg-secondary/80 text-secondary-foreground"
-            >
-              {formatPlatformLabel(item.platform)}
-            </Badge>
-          )}
-          {item.salary && (
-            <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded-sm truncate max-w-[120px]">
-              {item.salary}
-            </span>
-          )}
-        </div>
+      <CardContent className="p-3 pt-1 space-y-1 text-xs text-muted-foreground">
+        {isCustomStage && (
+          <p className="truncate text-foreground">{displayLabel}</p>
+        )}
+        {item.salary && (
+          <p className="truncate tabular-nums text-foreground">{item.salary}</p>
+        )}
 
-        <div className="flex flex-wrap items-center justify-between gap-1 text-muted-foreground text-[11px] pt-1">
-          <span className="flex items-center gap-1 shrink-0">
-            <Calendar className="h-3 w-3" />
-            {formattedDate}
-          </span>
-
-          <div className="flex items-center gap-1.5 min-w-0">
-            {item.location && (
-              <span className="flex items-center gap-0.5 truncate max-w-[90px]">
-                <MapPin className="h-3 w-3 shrink-0" />
-                <span className="truncate">{item.location}</span>
-              </span>
-            )}
-            {normalizeJobLink(item.link) && (
-              <a
-                href={normalizeJobLink(item.link)!}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center h-11 w-11 -m-3.5 md:h-8 md:w-8 md:-m-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 shrink-0"
-                title="Open job posting"
-                aria-label={`Open job posting for ${item.role_name} (opens in new tab)`}
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
-          </div>
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <p className="min-w-0 truncate">
+            {[
+              formattedDate,
+              item.platform && formatPlatformLabel(item.platform),
+              item.location,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {normalizeJobLink(item.link) && (
+            <a
+              href={normalizeJobLink(item.link)!}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center justify-center h-11 w-11 -m-3.5 md:h-8 md:w-8 md:-m-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 shrink-0"
+              title="Open job posting"
+              aria-label={`Open job posting for ${item.role_name} (opens in new tab)`}
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
       </CardContent>
     </Card>

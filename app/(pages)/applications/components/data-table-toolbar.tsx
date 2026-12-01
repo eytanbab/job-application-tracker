@@ -72,7 +72,7 @@ function SearchInput({
         placeholder="Search applications..."
         value={text}
         onChange={(e) => update(e.target.value)}
-        className="pl-9 pr-8 w-full h-9 text-xs bg-background/60"
+        className="pl-9 pr-8 w-full h-9 text-sm"
       />
       {text.length > 0 && (
         <button
@@ -128,10 +128,9 @@ export function DataTableToolbar({
   topRow,
 }: DataTableToolbarProps) {
   return (
-    <div className="flex flex-col gap-2.5 bg-card border border-border/40 rounded-xl p-2.5 sm:p-3 shadow-2xs">
+    <div className="flex flex-col gap-3">
       {topRow}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-        {/* 1. Search Bar (Full-width on mobile) */}
         <div className="relative flex-1">
           <SearchInput
             key={searchResetKey}
@@ -140,7 +139,6 @@ export function DataTableToolbar({
           />
         </div>
 
-        {/* 2. Controls Row: Platform Filter + View Mode Switcher */}
         <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
           {/* Platform Dropdown & Reset */}
           <div className="flex items-center gap-1.5">
@@ -151,8 +149,8 @@ export function DataTableToolbar({
                     variant="outline"
                     size="sm"
                     className={cn(
-                      "h-9 text-xs justify-between bg-background/60 px-2.5 sm:px-3 font-medium cursor-pointer border-border/50 shrink-0",
-                      platformFilter && "border-primary/40 bg-primary/5 text-primary",
+                      "h-9 text-xs justify-between px-2.5 sm:px-3 font-medium cursor-pointer shrink-0",
+                      platformFilter && "border-foreground/40 text-foreground",
                     )}
                   >
                     <span className="truncate max-w-[100px] sm:max-w-[120px]">
@@ -212,7 +210,7 @@ export function DataTableToolbar({
             <div
               role="radiogroup"
               aria-label="View mode"
-              className="inline-flex items-center rounded-lg bg-muted/40 p-0.5 gap-0.5 border border-border/30"
+              className="inline-flex items-center rounded-md bg-muted p-0.5 gap-0.5"
             >
               <button
                 type="button"
@@ -220,9 +218,9 @@ export function DataTableToolbar({
                 aria-checked={viewMode === "table"}
                 onClick={() => setViewMode("table")}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer",
                   viewMode === "table"
-                    ? "bg-background text-foreground shadow-2xs font-semibold"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -235,9 +233,9 @@ export function DataTableToolbar({
                 aria-checked={viewMode === "kanban"}
                 onClick={() => setViewMode("kanban")}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-sm text-xs font-medium transition-colors cursor-pointer",
                   viewMode === "kanban"
-                    ? "bg-background text-foreground shadow-2xs font-semibold"
+                    ? "bg-background text-foreground shadow-xs"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -248,8 +246,8 @@ export function DataTableToolbar({
 
             <NewApplicationButton
               onClick={onOpenCreate}
-              label="Add Application"
-              className="hidden lg:inline-flex px-3.5 font-semibold h-9"
+              label="Add application"
+              className="hidden lg:inline-flex px-3.5 h-9"
             />
           </div>
         </div>
