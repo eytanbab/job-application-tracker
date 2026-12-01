@@ -38,6 +38,15 @@ describe("tryDeterministicExtraction", () => {
     expect(job?.platform).toBe("ZipRecruiter");
   });
 
+  it("labels Israeli job boards instead of the company website", async () => {
+    const url = "https://www.drushim.co.il/job/12345678/abcdef/";
+    mockFetch({ [url]: () => htmlResponse(readFixture("jsonld-posting.html")) });
+
+    const job = await tryDeterministicExtraction(url);
+
+    expect(job?.platform).toBe("Drushim");
+  });
+
   it("falls back to page metadata and leaves the location empty", async () => {
     const url = "https://northwind.example/careers/platform-engineer";
     mockFetch({ [url]: () => htmlResponse(readFixture("meta-only.html")) });
