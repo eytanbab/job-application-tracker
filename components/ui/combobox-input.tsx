@@ -198,7 +198,7 @@ export const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputPro
           onCloseAutoFocus={(e) => e.preventDefault()}
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
-          className="w-[var(--radix-popover-trigger-width)] max-h-60 overflow-y-auto overscroll-contain p-1 rounded-xl border border-border/30 bg-popover/95 backdrop-blur-md text-popover-foreground shadow-lg z-50 pointer-events-auto [scrollbar-width:thin]"
+          className="w-[var(--radix-popover-trigger-width)] max-h-60 overflow-y-auto overscroll-contain p-1 rounded-md border border-border bg-popover text-popover-foreground shadow-lg z-50 pointer-events-auto [scrollbar-width:thin]"
         >
           {filteredOptions.length === 0 ? (
             <div
