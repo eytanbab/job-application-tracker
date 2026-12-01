@@ -190,7 +190,7 @@ test.describe("Applications Page E2E Suite", () => {
     const saveBtn = page.locator("button[type='submit']:has-text('Save Changes')");
     await expect(saveBtn).toBeEnabled();
     await saveBtn.click();
-    await expect(page.locator("text=Application updated successfully").first()).toBeVisible();
+    await expect(page.locator("text=Application updated.").first()).toBeVisible();
   });
 
   test("7. Happy Path - Kanban Board View & Column Rendering", async ({ page }) => {
@@ -274,9 +274,9 @@ test.describe("Applications Page E2E Suite", () => {
     await page.getByTestId("edit-application-button").click();
 
     // Submit button should be disabled when no edits have been made
-    const noChangesBtn = page.locator("button:has-text('No Changes')");
-    await expect(noChangesBtn).toBeVisible();
-    await expect(noChangesBtn).toBeDisabled();
+    const saveBtn = page.locator("button[type='submit']:has-text('Save changes')");
+    await expect(saveBtn).toBeVisible();
+    await expect(saveBtn).toBeDisabled();
 
     await page.keyboard.press("Escape");
   });
@@ -542,8 +542,8 @@ test.describe("Applications Page E2E Suite", () => {
     const urlInput = page.locator("#job-posting-url");
     await urlInput.fill("https://jobs.lever.co/company/frontend-engineer");
 
-    // Verify platform detected pill
-    await expect(page.locator("text=Platform detected: Lever")).toBeVisible();
+    // Verify the detected platform
+    await expect(page.locator("text=Platform: Lever")).toBeVisible();
     await expect(autofillBtn).toBeEnabled();
 
     // Trigger Autofill

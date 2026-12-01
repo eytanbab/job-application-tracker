@@ -104,7 +104,7 @@ export const EditApplicationSheet = ({
         </DialogTrigger>
       )}
       <DialogContent
-        className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md md:max-w-lg p-0 overflow-hidden flex flex-col max-h-[85dvh] sm:max-h-[90vh] rounded-2xl border border-border/40 bg-card shadow-2xl"
+        className="w-full max-w-[calc(100vw-1.5rem)] sm:max-w-md md:max-w-lg p-0 overflow-hidden flex flex-col max-h-[85dvh] sm:max-h-[90vh] rounded-lg border border-border bg-card shadow-lg"
         // Focus the title instead of the first input: Radix would select the
         // whole role title, so the first keystroke would replace it.
         onOpenAutoFocus={(e) => {
@@ -118,15 +118,15 @@ export const EditApplicationSheet = ({
           }
         }}
       >
-        <DialogHeader className="text-left px-4 sm:px-6 pt-5 pb-3 border-b border-border/30 shrink-0">
+        <DialogHeader className="text-left px-4 sm:px-6 pt-5 pb-3 border-b border-border shrink-0">
           <DialogTitle
             ref={titleRef}
             tabIndex={-1}
-            className="text-xl font-bold focus:outline-none"
+            className="text-lg font-semibold tracking-normal focus:outline-none"
           >
-            Edit Job Application
+            Edit job application
           </DialogTitle>
-          <DialogDescription className="text-xs text-muted-foreground mt-0.5 truncate">
+          <DialogDescription className="text-sm text-muted-foreground truncate">
             {[row.original.company_name, row.original.role_name]
               .filter(Boolean)
               .join(" · ")}

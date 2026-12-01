@@ -98,7 +98,7 @@ function StatusFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormLabel className="text-xs font-semibold">
-                Status / Pipeline Stage
+                Status
                 <span className="text-destructive ml-1">*</span>
               </FormLabel>
               <Select
@@ -167,7 +167,7 @@ function StatusFormFields({ form }: { form: UseFormReturn<FormValues> }) {
               <FormItem className="space-y-1">
                 <div className="flex items-center justify-between">
                   <FormLabel className="text-xs font-semibold">
-                    Custom Stage Name
+                    Custom stage name
                   </FormLabel>
                   <button
                     type="button"
@@ -182,9 +182,9 @@ function StatusFormFields({ form }: { form: UseFormReturn<FormValues> }) {
                       });
                       setShowCustomStage(false);
                     }}
-                    className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                   >
-                    Use standard only
+                    Remove
                   </button>
                 </div>
                 <FormControl>
@@ -222,9 +222,9 @@ function StatusFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           onClick={() => {
             setShowCustomStage(true);
           }}
-          className="text-[11px] text-muted-foreground hover:text-foreground hover:underline inline-flex items-center gap-1 cursor-pointer pt-0.5"
+          className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline cursor-pointer pt-0.5"
         >
-          <span>+ Custom stage name</span>
+          Add a custom stage name
         </button>
       )}
 
@@ -256,7 +256,7 @@ function StatusChangedOnField({ form }: { form: UseFormReturn<FormValues> }) {
       render={({ field }) => (
         <FormItem className="space-y-1 pt-1.5 sm:max-w-[50%]">
           <FormLabel className="text-xs font-semibold">
-            {isEditing ? "Changed On" : "Reached This Stage On"}
+            {isEditing ? "Changed on" : "Reached this stage on"}
           </FormLabel>
           <FormControl>
             <Input
@@ -320,7 +320,7 @@ function DateAppliedFormField({ form }: { form: UseFormReturn<FormValues> }) {
         return (
           <FormItem className="space-y-1 col-span-full">
             <FormLabel className="text-xs font-semibold">
-              {isSaved ? "Date Saved" : "Date Applied"}
+              {isSaved ? "Date saved" : "Date applied"}
               <span className="text-destructive ml-1">*</span>
             </FormLabel>
             <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -329,7 +329,7 @@ function DateAppliedFormField({ form }: { form: UseFormReturn<FormValues> }) {
                   <Button
                     variant="outline"
                     className={cn(
-                      "w-full h-9 justify-start text-left text-base md:text-sm font-normal rounded-xl bg-slate-100/80 hover:bg-slate-100 dark:bg-muted/30 dark:hover:bg-muted/50 px-3 border-input cursor-pointer aria-[invalid=true]:border-destructive",
+                      "w-full h-9 justify-start text-left text-base md:text-sm font-normal px-3 bg-card hover:bg-card border-input shadow-none active:scale-100 cursor-pointer aria-[invalid=true]:border-destructive",
                       !field.value && "text-muted-foreground",
                     )}
                   >
@@ -409,9 +409,9 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
 
   return (
     <div className="space-y-3">
-      <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-        Next Steps & Contacts
-      </span>
+      <h3 className="text-sm font-semibold text-foreground pt-1">
+        Follow-up and contacts
+      </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <FormField
@@ -420,19 +420,19 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <FormLabel className="text-xs font-semibold">Follow Up On</FormLabel>
+                <FormLabel className="text-xs font-semibold">Follow up on</FormLabel>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setFollowUp(addWeeks(new Date(), 1))}
-                    className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     In 1 week
                   </button>
                   <button
                     type="button"
                     onClick={() => setFollowUp(addWeeks(new Date(), 2))}
-                    className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                    className="text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                   >
                     In 2 weeks
                   </button>
@@ -458,7 +458,7 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
             name="interviewAt"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <FormLabel className="text-xs font-semibold">Next Interview</FormLabel>
+                <FormLabel className="text-xs font-semibold">Next interview</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -483,7 +483,7 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           name="contactName"
           render={({ field }) => (
             <FormItem className="space-y-1">
-              <FormLabel className="text-xs font-semibold">Contact Name</FormLabel>
+              <FormLabel className="text-xs font-semibold">Contact name</FormLabel>
               <FormControl>
                 <Input
                   placeholder="e.g. Dana Levi, recruiter"
@@ -502,7 +502,7 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           name="contactEmail"
           render={({ field }) => (
             <FormItem className="space-y-1">
-              <FormLabel className="text-xs font-semibold">Contact Email</FormLabel>
+              <FormLabel className="text-xs font-semibold">Contact email</FormLabel>
               <FormControl>
                 <Input
                   type="email"
@@ -522,7 +522,7 @@ function PlanningFormFields({ form }: { form: UseFormReturn<FormValues> }) {
           name="referredBy"
           render={({ field }) => (
             <FormItem className="space-y-1 sm:col-span-2">
-              <FormLabel className="text-xs font-semibold">Referred By</FormLabel>
+              <FormLabel className="text-xs font-semibold">Referred by</FormLabel>
               <FormControl>
                 <Input
                   placeholder="Leave empty if you applied without a referral"
@@ -600,7 +600,7 @@ export function ApplicationFormFields({
         render={({ field }) => (
           <FormItem className="space-y-1 col-span-full sm:col-span-1">
             <FormLabel className="text-xs font-semibold">
-              Role Title
+              Role
               <span className="text-destructive ml-1">*</span>
             </FormLabel>
             <FormControl>
@@ -622,7 +622,7 @@ export function ApplicationFormFields({
         render={({ field }) => (
           <FormItem className="space-y-1 col-span-full sm:col-span-1">
             <FormLabel className="text-xs font-semibold">
-              Company Name
+              Company
               <span className="text-destructive ml-1">*</span>
             </FormLabel>
             <FormControl>
@@ -702,25 +702,25 @@ export function ApplicationFormFields({
             type="button"
             aria-expanded={false}
             onClick={() => setShowMoreDetails(true)}
-            className="w-full flex items-center justify-between gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-left text-xs hover:border-primary/40 hover:bg-muted/30 cursor-pointer transition-colors"
+            className="flex w-full items-center gap-1.5 py-1 text-left text-xs cursor-pointer text-muted-foreground hover:text-foreground"
           >
-            <span className="font-semibold text-foreground">More details</span>
-            <span className="flex items-center gap-1 text-muted-foreground truncate">
-              Salary, link, resume, notes, follow-up
-              <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span className="font-medium text-foreground">More details</span>
+            <span className="truncate">
+              (salary, link, resume, notes, follow-up)
             </span>
           </button>
         ) : (
-          <div className="space-y-3 pt-2 border-t border-border/40">
+          <div className="space-y-3 pt-3 border-t border-border">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Additional Details
-              </span>
+              <h3 className="text-sm font-semibold text-foreground">
+                More details
+              </h3>
               {!isEditing && (
                 <button
                   type="button"
                   onClick={() => setShowMoreDetails(false)}
-                  className="text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                 >
                   Hide
                 </button>
@@ -738,7 +738,7 @@ export function ApplicationFormFields({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <FormLabel className="text-xs font-semibold">Job Posting URL</FormLabel>
+                    <FormLabel className="text-xs font-semibold">Job posting link</FormLabel>
                     {isEditing && <FillFromLinkButton form={form} />}
                   </div>
                   <FormControl>
@@ -766,10 +766,10 @@ export function ApplicationFormFields({
               name="description"
               render={({ field }) => (
                 <FormItem className="space-y-1">
-                  <FormLabel className="text-xs font-semibold">Job Description</FormLabel>
+                  <FormLabel className="text-xs font-semibold">Job description</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Role responsibilities, requirements, or posting text..."
+                      placeholder="Responsibilities, requirements or the posting text"
                       {...field}
                       value={field.value || ""}
                       className="min-h-[120px] max-h-80 resize-y"
@@ -788,7 +788,7 @@ export function ApplicationFormFields({
                   <FormLabel className="text-xs font-semibold">Notes</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Interview feedback, questions to ask, anything else to remember..."
+                      placeholder="Interview feedback, questions to ask"
                       {...field}
                       value={field.value || ""}
                       className="min-h-[90px] max-h-60 resize-y"

@@ -30,7 +30,7 @@ test.describe("Applications Form Dirty State Guard E2E Suite", () => {
       // Second Cancel attempt: accept dialog (Discard changes)
       await cancelBtn.click();
       await expect(page.locator("text=Discard Unsaved Changes?")).toBeVisible();
-      await page.locator("button:has-text('Discard Changes')").click();
+      await page.locator("button:has-text('Discard')").click();
       await expect(page.locator("text=Edit Job Application")).not.toBeVisible();
     }
   });

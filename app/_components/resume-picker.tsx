@@ -25,8 +25,6 @@ import {
   X,
   Loader2,
   CheckCircle2,
-  Paperclip,
-  Plus,
   Eye,
   AlertCircle,
   Check,
@@ -326,9 +324,8 @@ export function ResumePicker({
       render={({ field }) => (
         <FormItem className="space-y-1.5 col-span-full">
           <div className="flex items-center justify-between">
-            <FormLabel className="text-xs font-semibold flex items-center gap-1.5">
-              <Paperclip className="h-3.5 w-3.5 text-primary" />
-              Resume Sent
+            <FormLabel className="text-xs font-semibold">
+              Resume sent
             </FormLabel>
             {!showUploadMode && (
               <Button
@@ -337,21 +334,19 @@ export function ResumePicker({
                 size="sm"
                 onClick={() => setShowUploadMode(true)}
                 disabled={disabled || isUploading}
-                className="h-6 text-[11px] px-2 gap-1 text-primary hover:bg-primary/10 cursor-pointer font-medium"
+                className="h-6 text-xs px-2 text-muted-foreground hover:text-foreground cursor-pointer font-medium"
               >
-                <Plus className="h-3 w-3" />
-                <span>Upload New PDF</span>
+                Upload a PDF
               </Button>
             )}
           </div>
 
           {/* Inline Upload Sub-Form */}
           {showUploadMode ? (
-            <div className="rounded-md border border-primary/30 bg-primary/5 p-3 space-y-2.5 animate-in fade-in duration-150">
+            <div className="rounded-md border border-border p-3 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                  <Upload className="h-3.5 w-3.5 text-primary" />
-                  Upload New Resume PDF
+                <span className="text-xs font-semibold text-foreground">
+                  Upload a resume (PDF)
                 </span>
                 <Button
                   type="button"
@@ -571,7 +566,7 @@ export function ResumePicker({
                       isLoadingList
                         ? "Loading resumes..."
                         : resumes.length === 0
-                          ? "No resumes in library (Click Upload New)"
+                          ? "No resumes yet. Upload a PDF."
                           : "Select resume applied with..."
                     }
                   />

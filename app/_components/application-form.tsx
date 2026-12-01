@@ -39,7 +39,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Loader2, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 
 // Type-only, so Drizzle and the schema stay out of the browser bundle
 export type FormValues = Omit<z.input<typeof insertApplicationSchema>, "userId" | "id"> & {
@@ -388,13 +388,13 @@ export const ApplicationForm = ({
     >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Discard Unsaved Changes?</DialogTitle>
+          <DialogTitle>Discard unsaved changes?</DialogTitle>
           <DialogDescription>
             {sessionUploadedDocIds.length > 0
-              ? "You have unsaved changes and an unattached uploaded resume. Discarding will also remove the uploaded file from your library."
+              ? "Your changes will be lost, and the resume you uploaded here will be removed from your library."
               : isEditing
-                ? "You have modified this job application. Are you sure you want to discard your changes?"
-                : "This application hasn't been saved yet. Discard it?"}
+                ? "Your changes to this application will be lost."
+                : "This application hasn't been saved yet."}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2 sm:gap-0">
@@ -407,7 +407,7 @@ export const ApplicationForm = ({
             }}
             className="cursor-pointer"
           >
-            Keep Editing
+            Keep editing
           </Button>
           <Button
             type="button"
@@ -421,7 +421,7 @@ export const ApplicationForm = ({
             }}
             className="cursor-pointer"
           >
-            Discard Changes
+            Discard
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -456,22 +456,17 @@ export const ApplicationForm = ({
             {!isEditing && (
               <>
                 {extractedFromDomain ? (
-                  <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs animate-in fade-in duration-200">
-                    <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-medium truncate">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                      <span className="truncate">
-                        Autofilled from{" "}
-                        <strong className="font-semibold text-emerald-800 dark:text-emerald-200">
-                          {extractedFromDomain}
-                        </strong>
-                        {stillMissing > 0 &&
-                          ` · ${stillMissing} ${stillMissing === 1 ? "field" : "fields"} to fill in`}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <p className="text-muted-foreground truncate">
+                      Filled in from{" "}
+                      <span className="text-foreground">{extractedFromDomain}</span>
+                      {stillMissing > 0 &&
+                        `. ${stillMissing} ${stillMissing === 1 ? "field" : "fields"} left to fill in.`}
+                    </p>
                     <button
                       type="button"
                       onClick={() => chooseEntryMode("link")}
-                      className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300 hover:underline cursor-pointer shrink-0 ml-2"
+                      className="text-xs font-medium text-muted-foreground hover:text-foreground underline-offset-2 hover:underline cursor-pointer shrink-0"
                     >
                       Paste different link
                     </button>
@@ -525,13 +520,13 @@ export const ApplicationForm = ({
           )}
 
           {/* Grounded bottom action bar */}
-          <div className="px-4 sm:px-6 py-3 border-t border-border/30 bg-card shrink-0 flex flex-col sm:flex-row gap-2 w-full z-10">
+          <div className="px-4 sm:px-6 py-3 border-t border-border bg-card shrink-0 flex flex-col sm:flex-row gap-2 w-full z-10">
             <Button
               type="button"
               variant="outline"
               onClick={() => requestClose()}
               disabled={isPending || isUploadingResume}
-              className="h-10 text-xs rounded-xl cursor-pointer order-3 sm:order-1 w-full sm:w-auto sm:px-5"
+              className="h-10 sm:h-9 text-xs cursor-pointer order-3 sm:order-1 w-full sm:w-auto sm:px-4"
             >
               Cancel
             </Button>
@@ -542,15 +537,15 @@ export const ApplicationForm = ({
                 data-testid="add-another-button"
                 onClick={form.handleSubmit((values) => handleSubmit(values, true))}
                 disabled={isSaveDisabled}
-                className="h-10 text-xs rounded-xl cursor-pointer order-2 w-full sm:w-auto sm:px-4"
+                className="h-10 sm:h-9 text-xs cursor-pointer order-2 w-full sm:w-auto sm:px-4"
               >
-                Add & Start Another
+                Add and start another
               </Button>
             )}
             <Button
               type="submit"
               disabled={isSaveDisabled}
-              className="h-10 text-xs font-semibold rounded-xl shadow-xs cursor-pointer order-1 sm:order-3 w-full sm:flex-1"
+              className="h-10 sm:h-9 text-xs font-medium cursor-pointer order-1 sm:order-3 w-full sm:w-auto sm:ml-auto sm:px-4"
               title={isEditing && !isDirty ? "No changes to save" : undefined}
             >
               {isPending ? (
@@ -561,12 +556,12 @@ export const ApplicationForm = ({
               ) : isUploadingResume ? (
                 <span className="flex items-center gap-1.5 justify-center">
                   <Loader2 className="size-4 animate-spin" />
-                  Uploading Resume...
+                  Uploading resume...
                 </span>
               ) : isEditing ? (
-                isDirty ? "Save Changes" : "No Changes"
+                "Save changes"
               ) : (
-                "Add Application"
+                "Add application"
               )}
             </Button>
           </div>
