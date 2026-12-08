@@ -8,6 +8,7 @@ import { parseWorkable } from "./workable";
 import { parseLinkedIn } from "./linkedin";
 import { parseIndeed } from "./indeed";
 import { parseComeet } from "./comeet";
+import { parseJobsAi } from "./jobsai";
 import { parseJsonLdJob } from "./jsonld";
 import { COMPANY_WEBSITE_PLATFORM, detectKnownPlatform } from "@/lib/platforms";
 import { fetchWithTimeout, formatCompanyName, htmlToPlainText } from "./utils";
@@ -50,10 +51,18 @@ export async function tryDeterministicExtraction(url: string): Promise<ParsedJob
       result = await parseLinkedIn(url);
     } else if (platform === "Indeed") {
       result = await parseIndeed(url);
+    } else if (platform === "JobsAI") {
+      result = await parseJobsAi(url);
     }
 
     if (result.success && result.data.role_name && result.data.company_name) {
       return result.data;
+    }
+
+    // JobsAI pages are an app shell whose title and description belong to the
+    // site, so the metadata fallback below would return them as the job.
+    if (platform === "JobsAI") {
+      return null;
     }
 
     // 2. Generic Fast Fetch + Schema.org JSON-LD parser (ZipRecruiter, BambooHR, Breezy, etc.)
