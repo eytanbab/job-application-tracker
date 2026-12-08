@@ -6,6 +6,7 @@ describe("detectKnownPlatform", () => {
     ["www.drushim.co.il", "Drushim"],
     ["drushim.co.il", "Drushim"],
     ["www.alljobs.co.il", "AllJobs"],
+    ["me.jobsai.co.il", "JobsAI"],
     ["il.indeed.com", "Indeed"],
     ["boards.greenhouse.io", "Greenhouse"],
     ["jobs.lever.co", "Lever"],

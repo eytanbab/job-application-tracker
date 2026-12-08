@@ -31,6 +31,7 @@ const KNOWN_PLATFORMS: ReadonlyArray<{ label: string; domains: readonly string[]
   { label: "GotFriends", domains: ["gotfriends.co.il"] },
   { label: "JobNet", domains: ["jobnet.co.il"] },
   { label: "Jobify360", domains: ["jobify360.co.il"] },
+  { label: "JobsAI", domains: ["jobsai.co.il"] },
   { label: "Secret TLV", domains: ["secrettelaviv.com"] },
 ];
 
