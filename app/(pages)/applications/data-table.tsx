@@ -216,6 +216,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
                 isPending={isPending}
                 density={density}
                 onDensityChange={setDensity}
+                scrollResetKey={JSON.stringify([
+                  globalFilter,
+                  statusFilter,
+                  platformFilter,
+                  analyticsFilter,
+                ])}
               />
             )}
           </>

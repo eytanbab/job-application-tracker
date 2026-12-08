@@ -25,7 +25,7 @@ import {
   ChevronsRight,
   Filter,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { DataTableMobileCard } from "./data-table-mobile-card";
@@ -86,6 +86,8 @@ interface DataTableGridProps<TData> {
   isPending?: boolean;
   density?: "comfortable" | "compact";
   onDensityChange?: (density: "comfortable" | "compact") => void;
+  /** Changes when the search or filters change, so the table scrolls back up. */
+  scrollResetKey?: string;
 }
 
 export function DataTableGrid<
@@ -109,7 +111,17 @@ export function DataTableGrid<
   isPending = false,
   density = "comfortable",
   onDensityChange,
+  scrollResetKey,
 }: DataTableGridProps<TData>) {
+  // The desktop table scrolls inside its own box, which keeps its position
+  // when the rows are replaced: start a new page, sort or filter at the top.
+  const tableRef = useRef<HTMLTableElement>(null);
+  const { pageIndex, pageSize } = table.getState().pagination;
+  const sortKey = JSON.stringify(table.getState().sorting);
+  useEffect(() => {
+    tableRef.current?.parentElement?.scrollTo({ top: 0 });
+  }, [pageIndex, pageSize, sortKey, scrollResetKey]);
+
   return (
     <div
       aria-busy={isPending}
@@ -125,6 +137,7 @@ export function DataTableGrid<
             visible (sticky within this box) and the pagination below stays
             on screen. The box keeps its content height when rows are few. */}
         <Table
+          ref={tableRef}
           className="w-full"
           containerClassName="fill-viewport:min-h-0"
         >
