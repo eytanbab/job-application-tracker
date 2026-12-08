@@ -23,6 +23,7 @@ import {
   updateApplication,
 } from "@/app/actions/applications";
 import { toast } from "@/hooks/use-toast";
+import { useHideOnScrollDown } from "@/hooks/use-hide-on-scroll-down";
 import { ToastAction } from "@/components/ui/toast";
 import { DataTableToolbar } from "./components/data-table-toolbar";
 import { DataTableGrid } from "./components/data-table-grid";
@@ -125,6 +126,8 @@ export function DataTable<TData extends ApplicationRow, TValue>({
   });
 
   const createFormRef = useRef<ApplicationFormHandle>(null);
+  // The add button floats over the cards on phones and tablets
+  const isAddButtonTucked = useHideOnScrollDown();
 
   const ApplicationDetailSheet = useLazyModule(loadDetailSheet, {
     needed: isDetailOpen,
@@ -148,7 +151,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
 
   return (
     <OptimisticChangeContext.Provider value={addOptimisticChange}>
-      <div className="w-full space-y-4">
+      <div
+        // The table view fits the window on large screens so only the table
+        // scrolls (see the fill-viewport variant in globals.css)
+        data-fill-viewport={!isFirstRun && viewMode !== "kanban" ? "" : undefined}
+        className="w-full space-y-4 fill-viewport:flex fill-viewport:flex-col fill-viewport:flex-1 fill-viewport:min-h-0"
+      >
         {/* The visible title is in the top bar, which is hidden on phones */}
         <h1 className="sr-only">Job applications</h1>
         {isFirstRun ? (
@@ -211,6 +219,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
                 isPending={isPending}
                 density={density}
                 onDensityChange={setDensity}
+                scrollResetKey={JSON.stringify([
+                  globalFilter,
+                  statusFilter,
+                  platformFilter,
+                  analyticsFilter,
+                ])}
               />
             )}
           </>
@@ -228,8 +242,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
           type="button"
           onClick={() => setIsCreateOpen(true)}
           className={cn(
-            "fixed right-5 z-40 lg:hidden h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-md flex items-center justify-center transition-colors hover:bg-primary/90 cursor-pointer bottom-[calc(1.5rem+env(safe-area-inset-bottom))]",
+            "fixed right-5 z-40 lg:hidden h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-md flex items-center justify-center transition-[background-color,transform,opacity] duration-200 hover:bg-primary/90 cursor-pointer bottom-[calc(1.5rem+env(safe-area-inset-bottom))] motion-reduce:transition-none",
             selectedCount > 0 && "hidden",
+            // Slides away while scrolling down so it doesn't cover the cards;
+            // it comes back on scroll up or when focused from the keyboard.
+            isAddButtonTucked &&
+              "translate-y-24 opacity-0 focus-visible:translate-y-0 focus-visible:opacity-100",
           )}
           aria-label="Add application"
           title="Add application"

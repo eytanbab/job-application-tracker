@@ -3,6 +3,7 @@
 import type { StatusCounts } from "@/lib/applications/list-query";
 import { StatusKind } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
 
 interface StatusFilterPillsProps {
   /** Application count per status across the whole account. */
@@ -27,8 +28,42 @@ export function StatusFilterPills({
   statusFilter,
   onStatusFilterChange,
 }: StatusFilterPillsProps) {
+  // The row scrolls sideways with its scrollbar hidden, so an edge fades out
+  // while more pills are hidden past it.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [hiddenSides, setHiddenSides] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const measure = () => {
+      const start = row.scrollLeft > 1;
+      const end = row.scrollLeft + row.clientWidth < row.scrollWidth - 1;
+      setHiddenSides((prev) =>
+        prev.start === start && prev.end === end ? prev : { start, end },
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    row.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      row.removeEventListener("scroll", measure);
+    };
+  }, []);
+
+  const fadeMask =
+    hiddenSides.start || hiddenSides.end
+      ? `linear-gradient(to right, ${hiddenSides.start ? "transparent, black 2rem" : "black"}, ${hiddenSides.end ? "black calc(100% - 2rem), transparent" : "black"})`
+      : undefined;
+
   return (
-    <div className="w-full flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+    <div
+      ref={rowRef}
+      style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+      className="w-full flex items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+    >
       {PILL_OPTIONS.map((pill) => {
         const isActive =
           pill.id === "all"

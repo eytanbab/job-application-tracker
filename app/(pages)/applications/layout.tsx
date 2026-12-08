@@ -5,5 +5,9 @@ export default function ApplicationsLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <div className="w-full space-y-4">{children}</div>;
+  return (
+    <div className="w-full space-y-4 fill-viewport:flex fill-viewport:flex-col fill-viewport:flex-1 fill-viewport:min-h-0">
+      {children}
+    </div>
+  );
 }
