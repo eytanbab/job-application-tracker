@@ -148,7 +148,12 @@ export function DataTable<TData extends ApplicationRow, TValue>({
 
   return (
     <OptimisticChangeContext.Provider value={addOptimisticChange}>
-      <div className="w-full space-y-4">
+      <div
+        // The table view fits the window on large screens so only the table
+        // scrolls (see the fill-viewport variant in globals.css)
+        data-fill-viewport={!isFirstRun && viewMode !== "kanban" ? "" : undefined}
+        className="w-full space-y-4 fill-viewport:flex fill-viewport:flex-col fill-viewport:flex-1 fill-viewport:min-h-0"
+      >
         {/* The visible title is in the top bar, which is hidden on phones */}
         <h1 className="sr-only">Job applications</h1>
         {isFirstRun ? (

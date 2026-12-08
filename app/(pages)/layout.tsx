@@ -15,7 +15,7 @@ export default async function PagesLayout({
   const noticeDismissed = cookieStore.get(GUEST_NOTICE_COOKIE)?.value === "1";
 
   return (
-    <main className="p-3 sm:p-4 md:p-6 w-full max-w-[1920px] mx-auto overflow-x-hidden min-w-0">
+    <main className="p-3 sm:p-4 md:p-6 w-full max-w-[1920px] mx-auto overflow-x-hidden min-w-0 fill-viewport:flex fill-viewport:flex-col fill-viewport:h-[calc(100dvh-3.5rem)]">
       {!clerkUserId && <GuestNotice initialDismissed={noticeDismissed} />}
       {children}
       {/* TODO: move to app/layout.tsx once the Phase 0 layout changes land,

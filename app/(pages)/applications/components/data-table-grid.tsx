@@ -114,17 +114,19 @@ export function DataTableGrid<
     <div
       aria-busy={isPending}
       className={cn(
-        "space-y-4 pb-24 lg:pb-4 transition-opacity",
+        "space-y-4 pb-24 lg:pb-4 transition-opacity fill-viewport:flex fill-viewport:flex-col fill-viewport:flex-1 fill-viewport:min-h-0 fill-viewport:pb-0",
         isPending && "opacity-60 delay-150",
       )}
     >
       {/* Desktop Table View */}
-      <div className="hidden lg:block rounded-lg border border-border bg-card overflow-hidden">
-        {/* Capped to the viewport so long pages scroll inside the table
-            and the header row stays visible (sticky within this box). */}
+      <div className="hidden lg:block rounded-lg border border-border bg-card overflow-hidden fill-viewport:flex fill-viewport:flex-col fill-viewport:min-h-0">
+        {/* On large screens the page fits the window and this box takes the
+            height left over, so long pages scroll here, the header row stays
+            visible (sticky within this box) and the pagination below stays
+            on screen. The box keeps its content height when rows are few. */}
         <Table
           className="w-full"
-          containerClassName="max-h-[calc(100dvh-9rem)]"
+          containerClassName="fill-viewport:min-h-0"
         >
           <TableHeader className="sticky top-0 z-20 bg-[color-mix(in_srgb,var(--color-muted)_30%,var(--color-card))]">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -311,7 +313,7 @@ export function DataTableGrid<
       </div>
 
       {/* Pagination Controls */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 pb-1 px-1 text-xs text-muted-foreground border-t border-border/30">
+      <div className="shrink-0 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 pb-1 px-1 text-xs text-muted-foreground border-t border-border/30">
         {/* Top/Left Row: Application count & Page size */}
         <div className="flex items-center justify-between sm:justify-start gap-4">
           <p className="font-medium text-xs tabular-nums">
